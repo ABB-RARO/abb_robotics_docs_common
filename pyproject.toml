@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abb-robotics-docs-theme"
+dynamic = ["version"]
+description = "Sphinx theme for ABB Robotics documentation, based on the Read the Docs theme"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "ABB Robotics", email = "se-robotics.contact.center@abb.com" }]
+dependencies = ["sphinx>=7.3", "sphinx-rtd-theme>=3.0"]
+
+[project.entry-points."sphinx.html_themes"]
+abb_robotics = "abb_robotics_docs_theme"
+
+[tool.setuptools]
+packages = ["abb_robotics_docs_theme"]
+
+[tool.setuptools.dynamic]
+version = { attr = "abb_robotics_docs_theme.__version__" }
+
+[tool.setuptools.package-data]
+abb_robotics_docs_theme = ["theme.toml", "*.html", "static/**/*"]

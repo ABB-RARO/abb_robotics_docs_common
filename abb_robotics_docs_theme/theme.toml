@@ -1,0 +1,13 @@
+[theme]
+inherit = "sphinx_rtd_theme"
+
+[options]
+logo_only = true
+# Matches ROS 2: every sidebar branch gets an expand toggle, not only the current page's.
+collapse_navigation = false
+navigation_depth = 4
+# Show the version in the Read the Docs flyout at the bottom of the sidebar, not under the logo.
+version_selector = false
+# Most projects have one language, and leaving this on adds an empty block under the product name.
+language_selector = false
+flyout_display = "attached"

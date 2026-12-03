@@ -1,0 +1,337 @@
+/** css/abb_robotics.css **/
+
+/* Overrides for the Read the Docs theme, loaded after every other stylesheet.
+   Colors are from the ABB Robotics brand guidelines.
+   Fonts are left as the RTD defaults. */
+
+:root {
+    /* Primary colors */
+    --abb-red: #ff000f;
+    --abb-black: #000000;
+    --abb-white: #ffffff;
+
+    /* Functional greys, for backgrounds and visual hierarchy */
+    --abb-gray-01: #262626;
+    --abb-gray-02: #6e6e6e;
+    --abb-gray-03: #a9a9a9;
+    --abb-gray-04: #d2d2d2;
+    --abb-gray-05: #f0f0f0;
+    --abb-gray-06: #fafafa;
+
+    /* Functional colors, permitted for interface design but never as backgrounds */
+    --abb-blue: #004c97;
+    --abb-green: #007a33;
+    --abb-yellow: #ffd100;
+
+    /* Secondary color, an accent */
+    --abb-lilac: #6764f6;
+
+    --theme-text: var(--abb-gray-01);
+    --theme-heading: var(--abb-black);
+    --theme-link: var(--abb-blue);
+    --theme-link-hover: var(--abb-lilac);
+    --theme-sidebar-bg: var(--abb-gray-01);
+}
+
+body {
+    color: var(--theme-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--theme-heading);
+}
+
+/* The ABB cursor: a short red bar above the primary headline of each page. */
+.rst-content h1::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-bottom: 0.75rem;
+    background: var(--abb-red);
+}
+
+a {
+    color: var(--theme-link);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    color: var(--theme-link-hover);
+}
+
+a:visited {
+    color: var(--theme-link);
+}
+
+/* ===========================================================================
+   Sidebar
+   =========================================================================== */
+
+.wy-nav-side {
+    background: var(--theme-sidebar-bg);
+}
+
+/* The logo must sit on a plain white background, with clear space around it equal to the height of the ABB mark. */
+/* A fixed height keeps the menu starting at the same place, with the logo and product name centred in the space above the search box. */
+.wy-side-nav-search {
+    display: flex;
+    flex-direction: column;
+    height: 11.2rem;
+    background: var(--abb-white);
+    padding: 1rem;
+    /* Separates the white logo panel from the white page content beside it. */
+    border-right: 1px solid var(--abb-gray-04);
+}
+
+/* The theme pads the logo link and adds a margin under it, which leaves a large gap above the product name. */
+.wy-side-nav-search > a:first-child {
+    display: block;
+    padding: 0;
+    margin: auto 0 0;
+}
+
+/* Hide the focus box a mouse click leaves around the logo, but keep it for keyboard users. */
+.wy-side-nav-search > a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* The SVG is trimmed to the logo itself, so its width sets the logo size exactly. */
+.wy-side-nav-search > a img.logo {
+    width: 75%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.wy-side-nav-search > a.product-name {
+    display: block;
+    margin: 0.5rem 0 auto;
+    padding: 0;
+    color: var(--abb-black);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.wy-side-nav-search > a.product-name:hover {
+    background: none;
+    color: var(--abb-gray-02);
+}
+
+.wy-side-nav-search input[type="text"] {
+    border-color: var(--abb-gray-04);
+    border-radius: 0;
+}
+
+/* The theme draws the version in translucent white, which disappears on the white logo panel. */
+.wy-side-nav-search > div.version,
+.wy-side-nav-search > div.switch-menus > div.version-switch,
+.wy-side-nav-search > div.switch-menus > div.language-switch,
+.wy-side-nav-search > div.switch-menus > div.version-switch select,
+.wy-side-nav-search > div.switch-menus > div.language-switch select {
+    color: var(--abb-gray-02);
+}
+
+.wy-side-nav-search > div.switch-menus > div.version-switch select:hover,
+.wy-side-nav-search > div.switch-menus > div.version-switch select:focus,
+.wy-side-nav-search > div.switch-menus > div.language-switch select:hover,
+.wy-side-nav-search > div.switch-menus > div.language-switch select:focus {
+    background: var(--abb-gray-05);
+    color: var(--abb-gray-01);
+}
+
+.wy-menu-vertical header {
+    color: var(--abb-gray-03);
+}
+
+/* Section captions sit on a band lighter than the sidebar, so the sections stand out. It is halfway
+   between the sidebar grey and the hover grey, so a caption does not look like a hovered link. */
+.wy-menu-vertical p.caption {
+    background: color-mix(in srgb, var(--abb-gray-01), var(--abb-gray-02));
+    color: var(--abb-white);
+}
+
+.wy-menu-vertical a {
+    color: var(--abb-gray-04);
+}
+
+.wy-menu-vertical a:hover {
+    background-color: var(--abb-gray-02);
+    color: var(--abb-white);
+}
+
+/* The current page is marked with a red bar, echoing the ABB cursor. */
+.wy-menu-vertical li.current > a.current {
+    border-left: 0.25rem solid var(--abb-red);
+}
+
+/* The Read the Docs version flyout at the bottom of the sidebar. The theme draws it in green. */
+.rst-versions {
+    background: var(--abb-gray-01);
+    border-top: 1px solid var(--abb-gray-02);
+}
+
+.rst-versions .rst-current-version {
+    background: var(--abb-gray-01);
+    color: var(--abb-gray-04);
+}
+
+.rst-versions .rst-current-version .fa-book {
+    color: var(--abb-gray-04);
+}
+
+.rst-versions .rst-other-versions dd a {
+    color: var(--abb-gray-04);
+}
+
+.rst-versions .rst-other-versions dd.rtd-current-item a {
+    color: var(--abb-white);
+}
+
+/* Mobile top bar */
+.wy-nav-top {
+    background: var(--abb-gray-01);
+}
+
+.wy-nav-top a {
+    color: var(--abb-white);
+}
+
+/* ===========================================================================
+   Content
+   =========================================================================== */
+
+/* The RTD theme caps content at 800px. The ROS 2 docs widen it to 64rem, which
+   leaves room for the wider tables without letting prose lines run long. */
+.wy-nav-content {
+    max-width: 64rem;
+}
+
+.wy-nav-content-wrap {
+    background: var(--abb-gray-06);
+}
+
+.wy-nav-content {
+    background: var(--abb-white);
+}
+
+.rst-content code.literal,
+.rst-content tt.literal {
+    color: var(--abb-gray-01);
+}
+
+.rst-content div[class^="highlight"] {
+    border-color: var(--abb-gray-04);
+}
+
+.highlight {
+    background: var(--abb-gray-05);
+}
+
+.btn-neutral {
+    background-color: var(--abb-gray-05) !important;
+    color: var(--abb-gray-01) !important;
+}
+
+/* ===========================================================================
+   Tabs and cards
+   =========================================================================== */
+
+/* sphinx-design defaults to a blue-violet outside the ABB palette. */
+:root {
+    --sd-color-primary: var(--abb-blue);
+    --sd-color-primary-highlight: var(--abb-blue);
+    --sd-color-tabs-label-active: var(--abb-blue);
+    --sd-color-tabs-label-hover: var(--abb-blue);
+    --sd-color-tabs-label-inactive: var(--abb-gray-02);
+    --sd-color-tabs-underline-active: var(--abb-blue);
+    --sd-color-tabs-underline-hover: var(--abb-gray-03);
+    --sd-color-tabs-underline: var(--abb-gray-04);
+    --sd-color-tabs-overline: var(--abb-gray-04);
+}
+
+/* sphinx-design draws a line under each tab's content, which reads as a rule before the next
+   heading. Keep only the line under the tab labels. */
+.sd-tab-content {
+    box-shadow: 0 -0.0625rem var(--sd-color-tabs-overline);
+}
+
+/* ===========================================================================
+   Screenshots
+   =========================================================================== */
+
+/* A figure opts in with :class: screenshot and :figclass: screenshot. The border shows the edges of
+   a screenshot against the page, and the space above keeps it clear of a list before it. Diagrams
+   are left without either. */
+.rst-content img.screenshot {
+    border: 1px solid var(--abb-gray-04);
+}
+
+.rst-content figure.screenshot {
+    margin-top: 24px;
+}
+
+/* ===========================================================================
+   Admonitions
+   =========================================================================== */
+
+/* Note-type admonitions use ABB Blue. */
+.rst-content .note .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .admonition-todo .admonition-title {
+    background: var(--abb-blue);
+}
+
+.rst-content .note,
+.rst-content .seealso,
+.rst-content .admonition-todo {
+    background: var(--abb-gray-05);
+}
+
+/* Tip-type admonitions use ABB Green. */
+.rst-content .tip .admonition-title,
+.rst-content .hint .admonition-title,
+.rst-content .important .admonition-title {
+    background: var(--abb-green);
+}
+
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .important {
+    background: var(--abb-gray-05);
+}
+
+/* Warning-type admonitions use ABB Yellow, with black title text for contrast. */
+.rst-content .warning .admonition-title,
+.rst-content .caution .admonition-title,
+.rst-content .attention .admonition-title {
+    background: var(--abb-yellow);
+    color: var(--abb-black);
+}
+
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention {
+    background: var(--abb-gray-05);
+}
+
+/* Danger-type admonitions use ABB Red. */
+.rst-content .danger .admonition-title,
+.rst-content .error .admonition-title {
+    background: var(--abb-red);
+}
+
+.rst-content .danger,
+.rst-content .error {
+    background: var(--abb-gray-05);
+}
+
+/* ===========================================================================
+   Footer
+   =========================================================================== */
+
+.abb-disclaimer {
+    font-size: 0.8em;
+    color: var(--abb-gray-02);
+}
